@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
 
-  db:
+  database:
     image: postgres:15-alpine
     environment:
       - POSTGRES_DB=${gestor_db}
@@ -22,7 +22,7 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
     depends_on:
-      - db
+      - database
 
   frontend:
     build: ./front
