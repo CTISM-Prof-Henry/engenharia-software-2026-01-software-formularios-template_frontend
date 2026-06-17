@@ -1,52 +1,85 @@
-# Título do repositório
+# Comandos FE
 
-Descrição curta do repositório.
+Sistema web Django para gestão de riscos institucionais.
 
-## Sumário
+## Documentação
 
-* [Pré-requisitos](#pré-requisitos)
-* [Instalação](#instalação)
-* [Instruções de uso](#instruções-de-uso)
-* [Contato](#contato)
-* [Bibliografia](#bibliografia)
+A documentação técnica do projeto foi organizada com MkDocs na pasta `docs/`.
 
-## Pré-requisitos
+Para executar localmente, crie e ative um ambiente virtual na raiz do projeto:
 
-Descreva aqui brevemente os pré-requisitos necessários para executar o código-fonte. Descreva também
-a configuração mínima da máquina em que o código foi desenvolvido, e se alguma configuração em particular é essencial
-para sua execução (por exemplo, placa de vídeo dedicada):
-
-| Configuração        | Valor                    |
-|---------------------|--------------------------|
-| Sistema operacional | Windows 10 Pro (64 bits) |
-| Processador         | Intel core i7 9700       |
-| Memória RAM         | 16GB                     |
-| Necessita rede?     | Sim                      |
-
-
-## Instalação
-
-Descreva aqui as instruções para instalação das ferramentas para execução do código-fonte: 
-
-```bash
-sudo apt-get install nano
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-docs.txt
+mkdocs serve
 ```
 
-## Instruções de Uso
+Por padrão, o MkDocs abre em:
 
-Descreva aqui o passo-a-passo que outros usuários precisam realizar para conseguir executar com sucesso o código-fonte
-deste projeto:
-
-```bash
-echo "olá mundo!"
+```text
+http://127.0.0.1:8000/
 ```
 
-## Contato
+Se a aplicação Django já estiver rodando na porta `8000`, execute a documentação em outra porta:
 
-O repositório foi originalmente desenvolvido por Fulano: [fulano@ufsm.br]()
+```powershell
+mkdocs serve -a 127.0.0.1:8001
+```
 
-## Bibliografia
+Nesse caso, acesse:
 
-Adicione aqui entradas numa lista com a documentação pertinente:
+```text
+http://127.0.0.1:8001/
+```
 
-* [Documentação coplin-db2](https://pypi.org/project/coplin-db2/)
+Para gerar o site estático:
+
+```powershell
+mkdocs build
+```
+
+## Aplicação
+
+O código Django fica na pasta `app/`.
+
+Execução local resumida:
+
+```powershell
+cd app
+python -m venv ..\.venv
+..\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item .env.example .env
+python manage.py migrate
+python manage.py runserver
+```
+
+Acesse:
+
+```text
+http://127.0.0.1:8000/
+```
+
+## Testes
+
+```powershell
+cd app
+python -m pytest -v
+```
+
+Com coverage:
+
+```powershell
+python -m coverage run -m pytest -v
+python -m coverage report
+python -m coverage html
+```
+
+## Qualidade
+
+```powershell
+python -m pylint app -f colorized
+```
+
+Para mais detalhes, consulte a documentação em `docs/`.
